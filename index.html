@@ -293,25 +293,29 @@ var BRIEFS = [
      그날 브리핑 9종을 가로질러 경영진 판단 한 장 — 엔진 warroom.py, 하루 두 판(-am/-pm), 깨우기 GAS wakeWarroom(9시대·17시대).
      앱에만 있던 '새로 생성'·듣기·AI 리포트는 쓰이지 않아 가져오지 않았다. 뒤 카드 번호를 하나씩 밀었다(02~14). */
   { kind:"warroom",  group:"market",  no:"01", cad:"매일 오전 8시 · 오후 5시", title:"워룸 전략 브리프", kick:"WAR ROOM", sum:"브리핑 9종을 가로질러 — 오늘의 판단 · 국내외 동향 · 회사 사안 · 일정" },
+  /* 주간·월간 리뷰 — 2026-11-29 추가(사용자: 주간·월간 브리핑도 받아보고 싶다). 워룸의 주간판·월간판 — 엔진 review.py 가
+     월요일 아침 지난주(회차 키 발행일-wk), 매월 1일 아침 지난달(-mo)을 낸다. 재료는 워룸 장부(briefs/warroom/log/)·실측 숫자·
+     금리 서사·KT 이슈 추적. 깨우기 GAS wakeBriefings 가 그날 목록 끝에 review 를 얹는다. 뒤 카드 번호를 하나씩 밀었다(03~13). */
+  { kind:"review",   group:"market",  no:"02", cad:"매주 월요일 · 매월 1일 오전 7시", title:"주간·월간 리뷰", kick:"WEEKLY & MONTHLY REVIEW", sum:"워룸의 주간판·월간판 — 판단 · 숫자 · 흐름 · 회사 사안 · 관전 포인트" },
   /* DAILY MARKET 차례 — 시황 → 금리 → IR → 공시 → 경제·금융 → 관심종목 (사용자 2026-09-07).
      번호(no)는 카드 표시용일 뿐, 딥링크·아카이브는 kind 로 걸려 있어 순서를 바꿔도 안전하다. */
-  { kind:"morning",  group:"market", no:"02", cad:"매일 오전 7시 · 오후 4시", title:"시황 브리핑", kick:"MARKET BRIEFING", sum:"환율·증시·금리·원자재 + 오늘의 흐름 · 금융스트레스" },
-  { kind:"rates",    group:"market", no:"03", cad:"매일 오전 8시", title:"금리 브리핑", kick:"RATES", sum:"한국·미국 국채 금리 · 한미 금리차 · 원/달러" },
+  { kind:"morning",  group:"market", no:"03", cad:"매일 오전 7시 · 오후 4시", title:"시황 브리핑", kick:"MARKET BRIEFING", sum:"환율·증시·금리·원자재 + 오늘의 흐름 · 금융스트레스" },
+  { kind:"rates",    group:"market", no:"04", cad:"매일 오전 8시", title:"금리 브리핑", kick:"RATES", sum:"한국·미국 국채 금리 · 한미 금리차 · 원/달러" },
   /* 전일 국장 분석(처음 이름 국내 증시 현황 → 국내 장마감 시황 → 10/18 전일 국장 분석) — 2026-10-17 추가. 엔진 krx.py 가 한국거래소 OPEN API 전 종목 마감 자료로 평일 발행(아침·오후 신호, 같은 기준일이면 한 번만). 10/18 금리 브리핑 뒤 03 으로(사용자, 02↔03 두 번 오간 끝) — IR 이하 번호를 하나씩 밀었다 */
-  { kind:"krx",      group:"market", no:"04", cad:"평일 오전 8시 · 전 거래일 마감", title:"전일 국장 분석", kick:"KOREA MARKET REVIEW", sum:"코스피·코스닥 전 종목 — 등락 분포 · 거래대금 · 시가총액 집중 · 업종 · 금·배출권" },
-  { kind:"ir",       group:"market", no:"05", cad:"평일 오전 7시", title:"IR 캘린더", kick:"GLOBAL IR CALENDAR", sum:"실적발표 캘린더 · 주간 실적 리뷰" },
+  { kind:"krx",      group:"market", no:"05", cad:"평일 오전 8시 · 전 거래일 마감", title:"전일 국장 분석", kick:"KOREA MARKET REVIEW", sum:"코스피·코스닥 전 종목 — 등락 분포 · 거래대금 · 시가총액 집중 · 업종 · 금·배출권" },
+  { kind:"ir",       group:"market", no:"06", cad:"평일 오전 7시", title:"IR 캘린더", kick:"GLOBAL IR CALENDAR", sum:"실적발표 캘린더 · 주간 실적 리뷰" },
   /* weekly(MY 포트폴리오 대시보드) + finstats(주요 금융 통계) 통합 — 2026-08-30.
      시장 지표를 붙여둔 이유가 "내 종목이 어떤 지표를 따라 움직이나"였는데 둘이 떨어져 있어 그 연결을 볼 수 없었다.
      지난 회차는 아래 두 kind에 그대로 남아 있어 예전 날짜를 고르면 계속 열린다. */
-  { kind:"dart",     group:"market", no:"06", cad:"매일 오전 7시", title:"기업공시 감시", kick:"CORPORATE DISCLOSURE WATCH", sum:"국내 60사 + 미국 70사 적신호 분류 · 기업이슈 뉴스" },
-  { kind:"econscan", group:"market", no:"07", cad:"평일 오전 7시", title:"경제·금융 동향", kick:"DAILY SCAN", sum:"재경부 경제지표 + 금감원 금융시장 동향 — 일일/주간/월간" },
-  { kind:"portfolio", group:"market", no:"08", cad:"매일 오전 7시", title:"관심종목 리포트", kick:"WATCHLIST REPORT", sum:"앤트로픽 · LLM ETF · 미국30년국채 · KT — 관심종목 4개" },
-  { kind:"ktnews",   group:"news",   no:"09", cad:"매일 오전 7시 · 오후 4시", title:"KT그룹 뉴스", kick:"KT GROUP NEWS", sum:"KT 리스크 · 그룹사 42사 · 통신3사 — 오탐 차단 스크랩" },
-  { kind:"tech",     group:"news",   no:"10", cad:"매일 오전 7시 · 오후 4시", title:"빅테크·AI 동향", kick:"BIG TECH & AI", sum:"빅테크 9사 — 회사별 AI 요약 리포트" },
+  { kind:"dart",     group:"market", no:"07", cad:"매일 오전 7시", title:"기업공시 감시", kick:"CORPORATE DISCLOSURE WATCH", sum:"국내 60사 + 미국 70사 적신호 분류 · 기업이슈 뉴스" },
+  { kind:"econscan", group:"market", no:"08", cad:"평일 오전 7시", title:"경제·금융 동향", kick:"DAILY SCAN", sum:"재경부 경제지표 + 금감원 금융시장 동향 — 일일/주간/월간" },
+  { kind:"portfolio", group:"market", no:"09", cad:"매일 오전 7시", title:"관심종목 리포트", kick:"WATCHLIST REPORT", sum:"앤트로픽 · LLM ETF · 미국30년국채 · KT — 관심종목 4개" },
+  { kind:"ktnews",   group:"news",   no:"10", cad:"매일 오전 7시 · 오후 4시", title:"KT그룹 뉴스", kick:"KT GROUP NEWS", sum:"KT 리스크 · 그룹사 42사 · 통신3사 — 오탐 차단 스크랩" },
+  { kind:"tech",     group:"news",   no:"11", cad:"매일 오전 7시 · 오후 4시", title:"빅테크·AI 동향", kick:"BIG TECH & AI", sum:"빅테크 9사 — 회사별 AI 요약 리포트" },
   /* 상장(IPO) 동향(2026-10-04 추가, 옛 10번)은 2026-10-25 카드를 없앴다(사용자 결정 — 잘 안 봄). 엔진 ipo.py 도 내렸다.
      지난 회차는 ipo kind 에 남아 있으나 카드가 없어 열리지 않는다. 뒤 카드 번호를 하나씩 당겼다 */
-  { kind:"rnd",      group:"news",   no:"11", cad:"평일 오전 7시", title:"기술 리포트", kick:"TECH REPORTS", sum:"SPRi·KISTEP 새 간행물 + 기술 정보 사이트 바로가기" },
-  { kind:"fss",      group:"news",   no:"12", cad:"평일 오전 7시", title:"회계 모니터링", kick:"ACCOUNTING WATCH", sum:"금감원 · 상장협 · 내부회계운영위 — 제재·지적·자료·규정" },
+  { kind:"rnd",      group:"news",   no:"12", cad:"평일 오전 7시", title:"기술 리포트", kick:"TECH REPORTS", sum:"SPRi·KISTEP 새 간행물 + 기술 정보 사이트 바로가기" },
+  { kind:"fss",      group:"news",   no:"13", cad:"평일 오전 7시", title:"회계 모니터링", kick:"ACCOUNTING WATCH", sum:"금감원 · 상장협 · 내부회계운영위 — 제재·지적·자료·규정" },
   /* 법률 모니터링(옛 13번)은 2026-11-18 카드를 없앴다(사용자 — jina 릴레이 비용). 엔진 law.py 도 내렸고 복원은 엔진 태그 backup-law-20261118.
      지난 회차는 law kind 에 남아 있으나 카드가 없어 열리지 않는다 */
   /* 팟캐스트 카드는 2026-10-31 게시판을 내려 뺐다(사용자). 지난 회차는 podcast kind 에 남아 있으나 카드가 없어 열리지 않는다. renderPodcast 는 남겨 둔다. */
@@ -515,10 +519,10 @@ function buildMega(g){
   $("mega").innerHTML = BRIEFS.filter(function(b){ return b.group === g; }).map(function(b){
     var ds = dates(b.kind), has = ds.length > 0;
     var latest = has ? String(ds[0]) : "";
-    var base = latest.replace(/-(am|pm)$/, "");
+    var base = latest.replace(/-(am|pm|wk|mo)$/, "");
     var isToday = base === td;
     var dd = !has ? "준비 중"
-           : isToday ? ("오늘" + (/-am$/.test(latest) ? " 오전" : /-pm$/.test(latest) ? " 오후" : ""))
+           : isToday ? ("오늘" + (edWord(latest) ? " " + edWord(latest) : ""))
            : base.slice(5);
     return '<a href="#' + b.kind + '"' + (has ? "" : ' class="off"') + ' data-k="' + b.kind + '">'
       + '<span class="no">' + b.no + '</span>' + b.title
@@ -574,9 +578,14 @@ function placeMenu(inTop){
 
 function dates(kind){ return state.manifest[kind] || []; }
 
-/* 하루 두 판 회차 키(2026-09-05-am/-pm)를 사람 말로 — 옛 키(날짜만)는 그대로 */
+/* 하루 두 판 회차 키(2026-09-05-am/-pm)를 사람 말로 — 옛 키(날짜만)는 그대로.
+   주간·월간 리뷰(2026-11-29)는 발행일 뒤에 -wk/-mo 가 붙는다 */
 function prettyDate(dd){
-  return String(dd).replace(/-am$/, " 오전").replace(/-pm$/, " 오후");
+  return String(dd).replace(/-am$/, " 오전").replace(/-pm$/, " 오후").replace(/-wk$/, " 주간").replace(/-mo$/, " 월간");
+}
+function edWord(key){
+  var m = /-(am|pm|wk|mo)$/.exec(String(key));
+  return m ? { am:"오전", pm:"오후", wk:"주간", mo:"월간" }[m[1]] : "";
 }
 
 function renderHome(){
@@ -586,10 +595,10 @@ function renderHome(){
     var el = document.createElement("div");
     el.className = "cardx" + (has ? "" : " off");
     var latest = has ? String(ds[0]) : "";
-    var base = latest.replace(/-(am|pm)$/, "");
+    var base = latest.replace(/-(am|pm|wk|mo)$/, "");
     var isToday = base === todayIso();
     var tag = !has ? '<span class="tag neu">준비 중</span>'
-      : isToday ? ('<span class="tag acc">오늘 ' + (/-am$/.test(latest) ? "오전" : /-pm$/.test(latest) ? "오후" : "발행") + '</span>')
+      : isToday ? ('<span class="tag acc">오늘 ' + (edWord(latest) || "발행") + '</span>')
       : ('<span class="tag neu">최신 ' + base.slice(5) + '</span>');
     el.innerHTML =
       '<div class="head"><span class="no">' + b.no + '</span><span class="cad">' + b.cad + '</span></div>' +
