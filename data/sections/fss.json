@@ -1,9 +1,15 @@
 {
  "kind": "fss",
- "at": "2026-12-03 07:05",
+ "at": "2026-12-04 06:58",
  "runs": [
   [
    "sanction",
+   "guide",
+   "rule",
+   "klca"
+  ],
+  [
+   "sanction",
    "klca"
   ],
   [
@@ -37,12 +43,6 @@
   ],
   [
    "sanction",
-   "klca"
-  ],
-  [
-   "sanction",
-   "rule",
-   "notice",
    "klca"
   ],
   [
@@ -56,6 +56,7 @@
   "sanction": "제재·조치",
   "rule": "규정 제·개정",
   "klca": "상장협",
-  "notice": "공지"
+  "notice": "공지",
+  "guide": "감독·지적 자료"
  }
 }
