@@ -1,6 +1,6 @@
 {
  "kind": "fss",
- "at": "2026-12-29 06:59",
+ "at": "2026-12-30 06:58",
  "runs": [
   [
    "sanction",
@@ -12,6 +12,10 @@
   ],
   [
    "sanction",
+   "klca"
+  ],
+  [
+   "sanction",
    "notice",
    "klca"
   ],
@@ -51,11 +55,6 @@
   [
    "sanction",
    "guide",
-   "rule",
-   "klca"
-  ],
-  [
-   "sanction",
    "rule",
    "klca"
   ]
